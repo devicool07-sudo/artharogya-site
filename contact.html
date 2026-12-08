@@ -48,7 +48,7 @@
 <input type="hidden" name="from_name" value="ArthArogya website">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row2">
-<div class="f"><label for="name">Your name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+<div class="f"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
 <div class="f"><label for="org">Hospital, clinic or practice name</label><input id="org" name="organization" type="text" autocomplete="organization"></div>
 </div>
 <div class="row2">
@@ -56,10 +56,10 @@
 <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
 </div>
 <div class="row2">
-<div class="f"><label for="type">I am a</label><select id="type" name="i_am_a"><option value="">Select</option><option>Hospital</option><option>Diagnostic center</option><option>Clinic</option><option>Individual doctor</option><option>Other</option></select></div>
-<div class="f"><label for="city">City</label><select id="city" name="city"><option value="">Select</option><option>Pune</option><option>Nashik</option><option>Other</option></select></div>
+<div class="f"><label for="type">Type of practice</label><select id="type" name="type_of_practice"><option value="">Select</option><option>Hospital</option><option>Diagnostic centre</option><option>Clinic</option><option>Individual doctor</option><option>Other</option></select><div class="other" hidden><label for="type_other">Please specify</label><input id="type_other" name="type_of_practice_other" type="text"></div></div>
+<div class="f"><label for="city">City</label><select id="city" name="city"><option value="">Select</option><option>Pune</option><option>Nashik</option><option>Other</option></select><div class="other" hidden><label for="city_other">Please specify</label><input id="city_other" name="city_other" type="text"></div></div>
 </div>
-<div class="f"><label for="msg">Your questions or what you need help with *</label><textarea id="msg" name="message" rows="6" required></textarea></div>
+<div class="f"><label for="msg">Questions or how we can help *</label><textarea id="msg" name="message" rows="6" required></textarea></div>
 <p class="note">We use your details only to reply to your enquiry.</p>
 <div class="actions"><button class="btn btn-teal" type="submit" id="send">Send enquiry</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -69,6 +69,11 @@
 (function(){
 var f=document.getElementById('enq'),s=document.getElementById('status'),btn=document.getElementById('send');
 function say(t,ok){s.textContent=t;s.className='status '+(ok?'ok':'err');}
+function toggle(sel,inp){var box=inp.parentNode;var show=sel.value==='Other';box.hidden=!show;if(!show){inp.value='';}}
+var tSel=document.getElementById('type'),tOth=document.getElementById('type_other'),cSel=document.getElementById('city'),cOth=document.getElementById('city_other');
+tSel.addEventListener('change',function(){toggle(tSel,tOth);});
+cSel.addEventListener('change',function(){toggle(cSel,cOth);});
+f.addEventListener('reset',function(){setTimeout(function(){toggle(tSel,tOth);toggle(cSel,cOth);},0);});
 f.addEventListener('submit',function(e){
   e.preventDefault();s.className='status';s.textContent='';
   if(f.botcheck.checked){return;}
@@ -92,7 +97,7 @@ f.addEventListener('submit',function(e){
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div><div class="f-brand"><b>Arth</b>Arogya Consulting</div><p>Healthcare consulting for hospitals, diagnostic centers, clinics and doctors.</p></div>
+<div><div class="f-brand"><b>Arth</b>Arogya Consulting</div><p>Healthcare consulting for hospitals, diagnostic centres, clinics and doctors.</p></div>
 <div><h4>Explore</h4><ul><li><a href="about.html">About us</a></li><li><a href="services.html">Services</a></li><li><a href="fractional-leadership.html">Fractional leadership</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h4>Offices</h4><ul><li>Pune (Registered Office)</li><li>Nashik (Branch)</li></ul></div>
 <div><h4>Get in touch</h4><ul><li><a href="tel:+919370286271">+91 93702 86271</a></li><li><a href="mailto:info@artharogya.com">info@artharogya.com</a></li></ul></div>

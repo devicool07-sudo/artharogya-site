@@ -239,3 +239,5 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
 .status.err{background:#FBEAE4;color:#8A2E14}
 @media(max-width:760px){.enq{padding:28px 22px}.enq .row2{grid-template-columns:1fr;gap:0}}
 .office address{margin:0}
+.enq .other{margin-top:14px}
+.enq .other[hidden]{display:none}
